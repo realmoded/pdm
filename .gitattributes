@@ -1,0 +1,5 @@
+# Windows batch files need CRLF line endings to run correctly.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf

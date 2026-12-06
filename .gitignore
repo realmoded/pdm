@@ -1,0 +1,3 @@
+# Output of the Windows test runner
+tests/work/
+__pycache__/
