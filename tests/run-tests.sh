@@ -58,6 +58,9 @@ rc_is 0; file_is 1000003 "$(want_sha 1000003)"; done_t
 t "more chunks than bytes";      run -n 8 "$B/file/5"
 rc_is 0; file_is 5 "$(want_sha 5)"; done_t
 
+t "chunks that don't divide evenly"; run -n 8 "$B/file/10"
+rc_is 0; file_is 10 "$(want_sha 10)"; done_t
+
 t "1-byte file";                 run -n 4 "$B/file/1"
 rc_is 0; file_is 1 "$(want_sha 1)"; done_t
 

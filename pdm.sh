@@ -140,8 +140,12 @@ else
     printf 'META_SIZE=%s\nMETA_CHUNKS=%s\n' "$total" "$CHUNKS" >"$PARTS/meta"
 fi
 
-echo "Size: $(human "$total") in $CHUNKS chunks  ->  $OUT"
 chunk=$(( (total + CHUNKS - 1) / CHUNKS ))
+# Rounding the chunk size up can leave fewer chunks with anything in them
+# (10 bytes in 8 chunks is 5 chunks of 2); the rest would ask for bytes past
+# the end of the file.
+CHUNKS=$(( (total + chunk - 1) / chunk ))
+echo "Size: $(human "$total") in $CHUNKS chunks  ->  $OUT"
 START=(); END=(); PID=(); TRIES=()
 for ((i = 0; i < CHUNKS; i++)); do
     START[i]=$(( i * chunk ))
